@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * ألوان الهوية — غيّرها لتناسب علامة التاجر.
+ * primary: اللون الأساسي | accent: اللون الثانوي (ذهبي)
+ */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: #effaf6;
+  --color-primary-100: #d7f2e8;
+  --color-primary-200: #b1e4d3;
+  --color-primary-300: #7ecfb7;
+  --color-primary-400: #4ab296;
+  --color-primary-500: #28967b;
+  --color-primary-600: #1a7964;
+  --color-primary-700: #166152;
+  --color-primary-800: #144e43;
+  --color-primary-900: #124038;
+  --color-primary-950: #082520;
+
+  --color-accent-50: #fbf7ef;
+  --color-accent-100: #f4ead4;
+  --color-accent-200: #e8d3a6;
+  --color-accent-300: #dab673;
+  --color-accent-400: #cf9d4d;
+  --color-accent-500: #c4853a;
+  --color-accent-600: #ad6a30;
+
+  --color-ink: #12201c;
+  --color-sand: #faf8f4;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sand text-ink antialiased;
+    font-feature-settings: "kern";
+  }
+  ::selection {
+    @apply bg-primary-200 text-primary-950;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600
+    disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-primary-700 text-white shadow-sm shadow-primary-900/10 hover:bg-primary-800;
+}
+@utility btn-accent {
+  @apply btn bg-accent-400 text-primary-950 hover:bg-accent-300;
+}
+@utility btn-outline {
+  @apply btn border border-zinc-200 bg-white text-ink hover:border-zinc-300 hover:bg-zinc-50;
+}
+@utility btn-ghost {
+  @apply btn text-zinc-600 hover:bg-zinc-100 hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn bg-rose-600 text-white hover:bg-rose-700;
+}
+@utility input {
+  @apply block w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-ink shadow-xs
+    placeholder:text-zinc-400 transition focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-zinc-700;
+}
+@utility card {
+  @apply rounded-(--radius-card) border border-zinc-200/70 bg-white;
+}
+@utility badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset;
+}
+
+
+/* إخفاء شريط التمرير الأفقي في القوائم */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
